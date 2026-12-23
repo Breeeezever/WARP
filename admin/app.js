@@ -1556,7 +1556,7 @@
                     { text: "已导入的客户端需要重新拉取订阅", icon: "i-refresh", tone: "is-accent" },
                     { text: "流程约需 10–40 秒，取决于注册服务响应速度", icon: "i-clock", tone: "" }
                 ],
-                confirmText: "开始重新初始化",
+                confirmText: "重新初始化",
                 confirmClass: "btn-primary",
                 cancelText: "取消",
                 requireConsent: true
