@@ -2137,7 +2137,7 @@ function masqueNode(dev, endpoint, name, network) {
     ip: ${withMask(dev.addressV4, "/32")}
     congestion-controller: bbr
     ip-stack:
-      mode: gvisor
+      mode: auto
     handshake-timeout: 5
     mtu: ${CFG.mtu}
     udp: true
