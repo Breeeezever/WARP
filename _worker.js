@@ -2975,7 +2975,7 @@ function isValidVpnGateNode(node) {
  * 把一个落地节点渲染成 mihomo YAML 列表项（首字符为 "\n"，整体缩进 2 空格）。
  * 字段顺序固定：name / type / server / port / proto / dev / [cipher] / [data-ciphers] / [auth] /
  * ca / cert / key / [tls-*] / [key-direction] / [comp-lzo] / ping / ping-restart /
- * handshake-timeout / udp / dialer-proxy。
+ * handshake-timeout / udp / remote-dns-resolve / dns / dialer-proxy。
  * 字符串值统一 JSON.stringify（双引号 + 转义，PEM 换行保留为 \n 转义）；可选字段缺省则省略。
  * @param {object} node 落地节点（需含 name / host / port / ca / cert / key）
  * @returns {string} YAML 列表项文本
@@ -3027,6 +3027,8 @@ function renderVpnGateProxy(node) {
     lines.push(`    ping-restart: ${pingRestart}`);
     lines.push(`    handshake-timeout: ${VPNGATE_HANDSHAKE_TIMEOUT}`);
     lines.push("    udp: true");
+    lines.push("    remote-dns-resolve: true");
+    lines.push(`    dns: [ ${CFG.dns.join(", ")} ]`);
     lines.push(`    dialer-proxy: ${JSON.stringify(VPNGATE_DIALER_PROXY)}`);
     return `\n${lines.join("\n")}`;
 }
